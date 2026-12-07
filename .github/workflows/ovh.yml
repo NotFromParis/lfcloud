@@ -15,7 +15,7 @@ jobs:
   envoi:
     runs-on: ubuntu-latest
     env:
-      HOTE: ${{ secrets.OVH_FTP_HOST }}
+      HOTE: ftp.cluster129.hosting.ovh.net
       LOGIN: ${{ secrets.OVH_FTP_USER }}
       LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
     steps:
@@ -23,7 +23,7 @@ jobs:
       - name: Envoi par SFTP
         run: |
           set -euo pipefail
-          if [ -z "$HOTE" ] || [ -z "$LOGIN" ] || [ -z "$LFTP_PASSWORD" ]; then
+          if [ -z "$LOGIN" ] || [ -z "$LFTP_PASSWORD" ]; then
             echo "::notice::Identifiants OVH absents, rien à envoyer."
             exit 0
           fi
