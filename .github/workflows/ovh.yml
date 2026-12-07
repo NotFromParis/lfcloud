@@ -31,15 +31,7 @@ jobs:
           sudo apt-get install -y -qq lftp > /dev/null
           mkdir envoi
           cp -r index.html 404.html style.css main.js aero.js contact.php .htaccess assets LICENSE-react-bits.md envoi/
-          mkdir -p ~/.ssh
-          if [ -f .github/ovh_known_hosts ]; then
-            cp .github/ovh_known_hosts ~/.ssh/known_hosts
-          else
-            echo "::warning::Clé du serveur OVH pas encore épinglée."
-            ssh-keyscan -t ed25519,rsa "$HOTE" > ~/.ssh/known_hosts
-            cat ~/.ssh/known_hosts
-          fi
           lftp -c "set cmd:fail-exit yes; set net:max-retries 2;
-            set sftp:connect-program 'ssh -a -x -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes';
+            set sftp:connect-program 'ssh -a -x -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/ovh_known_hosts -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o PubkeyAuthentication=no';
             open --user $LOGIN --env-password sftp://$HOTE;
             mirror --reverse --no-perms --verbose envoi www"
